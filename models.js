@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+mongoose.connect("mongodb+srv://srajalasthana78_db_user:7D7ZGMA4czKeQ9KK@cluster0.xrgw5hr.mongodb.net/");
 //mongoose Schema and model object
 
 const userShema = mongoose.Schema({
@@ -13,8 +14,8 @@ const TodoSchema = mongoose.Schema({
     userId: mongoose.Types.ObjectId
 })
 
-const userModel = mongoose.Model("users", userShema);
-const todoModel = mongoose.Model("todos", TodoSchema);
+const userModel = mongoose.model("users", userShema);
+const todoModel = mongoose.model("todos", TodoSchema);
 
 module.exports = {
     userModel : userModel,

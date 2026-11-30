@@ -1,29 +1,32 @@
 const express = require("express");
 const { authMiddleware } = require("./middleware");
 const jwt = require("jsonwebtoken");
-const { todoModel, userModel } = require("./models")
+const { todoModel, userModel } = require("./models")    
 
 const app = express(); 
 app.use(express.json());
 
-app.post("/signup", (req, res) => {
+app.post("/signup", async(req, res) => {
     const username = req.body.username;
     const password = req.body.password; 
 
-    const existingUser = USERS.find(u => u.username === username);
+    //const existingUser = USERS.find(u => u.username === username);
+    const existingUser = await userModel.findOne({
+        username: username,
+        password: password
+    })
     if(existingUser) {
         res.status(403).json({
             message: "User wiht this username already exists"
         })
         return
     }
-    USERS.push({
-        id: CURRENT_USER_ID++,
-        username, 
-        password
+    const newUser = await userModel.create({
+        username: username,
+        password: password
     })
     res.json({
-        id: CURRENT_USER_ID - 1,
+        id: newUser._id,
     })
 })
 
