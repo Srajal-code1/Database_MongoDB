@@ -30,11 +30,14 @@ app.post("/signup", async(req, res) => {
     })
 })
 
-app.post("/signin", (req, res) => {
+app.post("/signin", async(req, res) => {
     const username = req.body.username;
     const password = req.body.password;
 
-    const userExists = USERS.find(u => u.username === username && u.password === password);
+    const userExists = await userModel.findOne({
+        username: username,
+        password: password
+    })
 
     if(!userExists) {
         res.status(403).json({
