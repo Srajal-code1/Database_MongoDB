@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-mongoose.connect("mongodb+srv://srajalasthana78_db_user:7D7ZGMA4czKeQ9KK@cluster0.xrgw5hr.mongodb.net/");
+mongoose.connect("mongodb+srv://srajalasthana78_db_user:7D7ZGMA4czKeQ9KK@100xapps.0wtdocr.mongodb.net/todo");
 //mongoose Schema and model object
 
 const userShema = mongoose.Schema({
