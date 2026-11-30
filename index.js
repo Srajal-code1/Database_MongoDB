@@ -1,15 +1,10 @@
 const express = require("express");
 const { authMiddleware } = require("./middleware");
 const jwt = require("jsonwebtoken");
+const { todoModel, userModel } = require("./models")
 
 const app = express(); 
 app.use(express.json());
-
-let CURRENT_USER_ID = 1;
-let CURRENT_TODO_ID = 1;
-
-let USERS = [];
-let TODOS = [];
 
 app.post("/signup", (req, res) => {
     const username = req.body.username;
